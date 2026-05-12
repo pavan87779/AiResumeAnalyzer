@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-lg border-0 p-4 rounded-4">
+
+            <h2 class="mb-4">
+                Job Description Matching
+            </h2>
+
+            <h5 class="mb-3">
+                Resume: {{ resume.title }}
+            </h5>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button class="btn btn-primary mt-3">
+                    Analyze Match
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

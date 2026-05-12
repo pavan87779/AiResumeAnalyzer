@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">
+
+    Welcome, {{ user.username }}
+
+</h1>
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <div class="card shadow p-4">
+
+            <h3>
+                Upload Resume
+            </h3>
+
+            <p>
+                Upload PDF or DOCX resumes.
+            </p>
+
+            <a href="/upload/" class="btn btn-primary">
+                Upload Resume
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow p-4">
+
+            <h3>
+                My Resumes
+            </h3>
+
+            <p>
+                View uploaded resume history.
+            </p>
+
+            <a href="/resumes/" class="btn btn-dark">
+                View Resumes
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<section class="hero-section text-center text-white rounded-4 p-5 mb-5">
+
+    <div class="container">
+
+        <h1 class="display-3 fw-bold mb-4">
+
+            AI Resume Analyzer
+
+        </h1>
+
+        <p class="lead mb-4">
+
+            Analyze resumes using AI-powered ATS scoring,
+            skill extraction, and job matching.
+
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="/upload/"
+                    class="btn btn-light btn-lg px-4"
+                >
+                    Upload Resume
+                </a>
+
+                <a
+                    href="/analytics/"
+                    class="btn btn-outline-light btn-lg px-4"
+                >
+                    View Analytics
+                </a>
+
+            {% else %}
+
+                <a
+                    href="/users/register/"
+                    class="btn btn-light btn-lg px-4"
+                >
+                    Get Started
+                </a>
+
+                <a
+                    href="/users/login/"
+                    class="btn btn-outline-light btn-lg px-4"
+                >
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Statistics Section -->
+
+<section class="mb-5">
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card stats-card shadow-lg border-0 rounded-4 p-4 text-center">
+
+                <h5 class="text-muted">
+                    Resumes Analyzed
+                </h5>
+
+                <h1 class="display-4 fw-bold text-success">
+                    {{ total_resumes }}
+                </h1>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card stats-card shadow-lg border-0 rounded-4 p-4 text-center">
+
+                <h5 class="text-muted">
+                    Average ATS Score
+                </h5>
+
+                <h1 class="display-4 fw-bold text-danger">
+                    {{ average_ats }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Features Section -->
+
+<section class="mb-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold">
+            Powerful AI Features
+        </h2>
+
+        <p class="text-muted">
+            Everything needed for smart resume analysis.
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card feature-card shadow-sm border-0 rounded-4 p-4 h-100">
+
+                <h4 class="mb-3">
+                    ATS Scoring
+                </h4>
+
+                <p class="text-muted">
+
+                    Analyze resumes using intelligent ATS scoring algorithms.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card feature-card shadow-sm border-0 rounded-4 p-4 h-100">
+
+                <h4 class="mb-3">
+                    Skill Extraction
+                </h4>
+
+                <p class="text-muted">
+
+                    Detect technical skills using NLP-based keyword extraction.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card feature-card shadow-sm border-0 rounded-4 p-4 h-100">
+
+                <h4 class="mb-3">
+                    Job Matching
+                </h4>
+
+                <p class="text-muted">
+
+                    Compare resumes with job descriptions and identify missing skills.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA Section -->
+
+<section class="cta-section text-center text-white rounded-4 p-5">
+
+    <h2 class="fw-bold mb-3">
+
+        Ready to Improve Your Resume?
+
+    </h2>
+
+    <p class="lead mb-4">
+
+        Start analyzing resumes using AI today.
+
+    </p>
+
+    {% if user.is_authenticated %}
+
+        <a
+            href="/upload/"
+            class="btn btn-light btn-lg px-5"
+        >
+            Upload Resume
+        </a>
+
+    {% else %}
+
+        <a
+            href="/users/register/"
+            class="btn btn-light btn-lg px-5"
+        >
+            Create Free Account
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

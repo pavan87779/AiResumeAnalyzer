@@ -1,0 +1,318 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4 fw-bold">
+    My Uploaded Resumes
+</h2>
+
+<!-- Search & Filter -->
+
+<div class="card shadow-sm border-0 rounded-4 p-4 mb-5">
+
+    <form method="GET">
+
+        <div class="row align-items-end">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label fw-semibold">
+                    Search Resume
+                </label>
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by title..."
+                    value="{{ request.GET.search }}"
+                >
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <label class="form-label fw-semibold">
+                    Minimum ATS Score
+                </label>
+
+                <input
+                    type="number"
+                    name="min_score"
+                    class="form-control"
+                    placeholder="e.g. 70"
+                    value="{{ request.GET.min_score }}"
+                >
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <label class="form-label fw-semibold">
+                    Sort By
+                </label>
+
+                <select
+                    name="sort"
+                    class="form-select"
+                >
+
+                    <option value="">
+                        Latest First
+                    </option>
+
+                    <option
+                        value="oldest"
+                        {% if request.GET.sort == 'oldest' %}
+                            selected
+                        {% endif %}
+                    >
+                        Oldest First
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-2 mb-3">
+
+                <button class="btn btn-dark w-100">
+                    Apply
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- Resume Cards -->
+
+<div class="row">
+
+    {% for resume in page_obj %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow-lg border-0 rounded-4 p-4 h-100">
+
+                <!-- Title -->
+
+                <h4 class="fw-bold mb-3">
+                    {{ resume.title }}
+                </h4>
+
+                <!-- Uploaded Date -->
+
+                <p class="text-muted small mb-3">
+                    Uploaded: {{ resume.uploaded_at }}
+                </p>
+
+                <hr>
+
+                <!-- Extracted Text -->
+
+                <p class="fw-semibold mb-1">
+                    Extracted Text Preview
+                </p>
+
+                <p class="text-secondary small">
+                    {{ resume.extracted_text|truncatewords:30 }}
+                </p>
+
+                <!-- Skills -->
+
+                <p class="fw-semibold mb-1">
+                    Detected Skills
+                </p>
+
+                <p class="text-primary fw-semibold">
+                    {{ resume.skills|default:"No skills detected" }}
+                </p>
+
+                <!-- ATS Score -->
+
+                <p class="fw-semibold mb-2">
+                    ATS Score:
+                    {{ resume.ats_score }}/100
+                </p>
+
+                <div class="progress mb-4">
+
+                    <div
+                        class="progress-bar progress-bar-striped progress-bar-animated"
+                        role="progressbar"
+                        aria-valuenow="{{ resume.ats_score }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        data-width="{{ resume.ats_score }}"
+                    >
+
+                        {{ resume.ats_score }}%
+
+                    </div>
+
+                </div>
+
+                <!-- Suggestions -->
+
+                <p class="fw-semibold mb-2">
+                    AI Suggestions
+                </p>
+
+                <pre class="bg-light p-3 rounded border small">
+{{ resume.suggestions }}
+                </pre>
+
+                <!-- Job Match -->
+
+                {% if resume.match_score > 0 %}
+
+                    <hr>
+
+                    <p class="fw-semibold mb-2">
+                        Job Match Score:
+                        {{ resume.match_score }}%
+                    </p>
+
+                    <div class="progress mb-3">
+
+                        <div
+                            class="progress-bar bg-success"
+                            role="progressbar"
+                            data-width="{{ resume.match_score }}"
+                        >
+
+                            {{ resume.match_score }}%
+
+                        </div>
+
+                    </div>
+
+                    <p class="fw-semibold mb-1">
+                        Missing Skills
+                    </p>
+
+                    <p class="text-danger">
+                        {{ resume.missing_skills }}
+                    </p>
+
+                {% endif %}
+
+                <!-- Action Buttons -->
+
+                <div class="d-grid gap-2 mt-4">
+
+                    <a
+                        href="{{ resume.resume_file.url }}"
+                        class="btn btn-primary"
+                        target="_blank"
+                    >
+                        View Resume
+                    </a>
+
+                    <a
+                        href="/job-match/{{ resume.id }}/"
+                        class="btn btn-dark"
+                    >
+                        Match Job Description
+                    </a>
+
+                    <a
+                        href="/reanalyze/{{ resume.id }}/"
+                        class="btn btn-success"
+                    >
+                        Re-Analyze Resume
+                    </a>
+
+                    <a
+                        href="/edit-resume/{{ resume.id }}/"
+                        class="btn btn-warning"
+                    >
+                        Edit Resume
+                    </a>
+
+                    <a
+                        href="/delete-resume/{{ resume.id }}/"
+                        class="btn btn-danger"
+                    >
+                        Delete Resume
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="col-12">
+
+            <div class="alert alert-info shadow-sm">
+
+                No resumes found.
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- Pagination -->
+
+{% if page_obj.has_other_pages %}
+
+<nav class="mt-5">
+
+    <ul class="pagination justify-content-center">
+
+        {% if page_obj.has_previous %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="?page={{ page_obj.previous_page_number }}"
+                >
+                    Previous
+                </a>
+
+            </li>
+
+        {% endif %}
+
+        <li class="page-item active">
+
+            <span class="page-link">
+                {{ page_obj.number }}
+            </span>
+
+        </li>
+
+        {% if page_obj.has_next %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="?page={{ page_obj.next_page_number }}"
+                >
+                    Next
+                </a>
+
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endif %}
+
+{% endblock %}

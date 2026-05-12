@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-5 fw-bold">
+    Analytics Dashboard
+</h2>
+
+<div class="row mb-5">
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card shadow-lg border-0 rounded-4 p-4 text-center">
+
+            <h5>Total Resumes</h5>
+
+            <h1 class="display-4 fw-bold text-primary">
+                {{ total_resumes }}
+            </h1>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card shadow-lg border-0 rounded-4 p-4 text-center">
+
+            <h5>Average ATS Score</h5>
+
+            <h1 class="display-4 fw-bold text-success">
+                {{ average_ats }}
+            </h1>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 mb-5">
+
+        <div class="card shadow-lg border-0 rounded-4 p-4">
+
+            <h4 class="mb-4">
+                Top Skills
+            </h4>
+
+            <canvas id="skillsChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 mb-5">
+
+        <div class="card shadow-lg border-0 rounded-4 p-4">
+
+            <h4 class="mb-4">
+                ATS Scores
+            </h4>
+
+            <canvas id="atsChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const skillLabels = JSON.parse('{{ skill_labels|escapejs }}');
+
+    const skillCounts = JSON.parse('{{ skill_counts|escapejs }}');
+
+    const atsScores = JSON.parse('{{ ats_scores|escapejs }}');
+
+    const resumeTitles = JSON.parse('{{ resume_titles|escapejs }}');
+
+    // Skills Chart
+
+    const skillsCtx = document.getElementById('skillsChart');
+
+    new Chart(skillsCtx, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: skillLabels,
+
+            datasets: [{
+
+                label: 'Skill Frequency',
+
+                data: skillCounts,
+
+                borderWidth: 1
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true
+
+        }
+
+    });
+
+    // ATS Chart
+
+    const atsCtx = document.getElementById('atsChart');
+
+    new Chart(atsCtx, {
+
+        type: 'line',
+
+        data: {
+
+            labels: resumeTitles,
+
+            datasets: [{
+
+                label: 'ATS Scores',
+
+                data: atsScores,
+
+                borderWidth: 2
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,231 @@
+/* Global */
+
+body {
+
+    background-color: #f1f5f9;
+
+    color: #000000;
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+/* Navbar */
+
+.navbar {
+
+    background-color: #0f172a !important;
+
+    padding-top: 15px;
+
+    padding-bottom: 15px;
+
+}
+
+.navbar-brand {
+
+    color: #ffffff !important;
+
+    font-size: 1.4rem;
+
+    font-weight: bold;
+
+}
+
+.nav-link {
+
+    color: #ffffff !important;
+
+}
+
+.nav-link:hover {
+
+    color: #38bdf8 !important;
+
+}
+
+
+/* Hero Section */
+
+.hero-section {
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+
+}
+
+
+/* CTA Section */
+
+.cta-section {
+
+    background: linear-gradient(
+        135deg,
+        #059669,
+        #0d9488
+    );
+
+    color: white;
+
+}
+
+
+/* Cards */
+
+.card {
+
+    background-color: #ffffff;
+
+    color: #000000;
+
+    transition: 0.3s ease;
+
+}
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+/* Text Fixes */
+
+.text-muted {
+
+    color: #475569 !important;
+
+}
+
+.text-secondary {
+
+    color: #334155 !important;
+
+}
+
+
+/* Feature Cards */
+
+.feature-card {
+
+    background-color: white;
+
+}
+
+
+/* Stats Cards */
+
+.stats-card {
+
+    background-color: white;
+
+}
+
+
+/* Progress Bars */
+
+.progress {
+
+    height: 24px;
+
+    background-color: #cbd5e1;
+
+}
+
+.progress-bar {
+
+    font-weight: bold;
+
+}
+
+
+/* Forms */
+
+.form-control,
+.form-select {
+
+    background-color: white;
+
+    color: black;
+
+    border: 1px solid #cbd5e1;
+
+}
+
+.form-control:focus,
+.form-select:focus {
+
+    border-color: #2563eb;
+
+    box-shadow: none;
+
+}
+
+
+/* Suggestions Box */
+
+pre {
+
+    background-color: #f8fafc !important;
+
+    color: #000000 !important;
+
+    border: 1px solid #cbd5e1;
+
+}
+
+
+/* Buttons */
+
+.btn {
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+}
+
+
+/* Pagination */
+
+.page-link {
+
+    color: #000000;
+
+}
+
+.page-item.active .page-link {
+
+    background-color: #2563eb;
+
+    border-color: #2563eb;
+
+}
+
+
+/* Alerts */
+
+.alert {
+
+    border-radius: 10px;
+
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+
+        padding: 50px 20px;
+
+    }
+
+}
